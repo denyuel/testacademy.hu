@@ -44,7 +44,7 @@ public class CandidateEnrollmentFlowUiTest {
 
         softly.assertThat(homePage.heroTitle.getText())
             .as("Primary marketing directive must map to expected value")
-            .contains("Val");
+            .contains("Működő szoftverek AI-val");
 
         softly.assertThat(homePage.languageEnBtn.isDisplayed())
             .as("Language toggles must map to visible quadrant")

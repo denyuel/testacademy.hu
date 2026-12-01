@@ -4,6 +4,44 @@ Ez a dokumentum a TestAcademy projekt hivatalos változásnaplója és hibajaví
 
 ---
 
+## 📅 2026-12-01 — Weboldal Teljes Audit, Kétnyelvű (`EN`) Javítások, EV Impresszum/Adatkezelés & Képoptimalizálás
+
+### 1. Pozicionálás, Kétnyelvű Bugok, Jogi Modálok & Teljesítmény Hardening
+- **Felhasználói kérés / Probléma leírása:**
+  - *"a testacademy oldalt is nyugodtan reviewzhatod, hol leehtne mit javítani"*
+  - *"igen, illetve az adatkezelés es ev infokat is ugy csinlád meg, ahoy a tobbi odlaon van"*
+  - Teljes kód- és tartalmi audit során feltárt problémák:
+    1. A *„karmester / orchestrator”* marketing zsargon és az `EPAM` munkáltatói megnevezés még szerepelt az [index.html](file:///c:/Users/Daniel/Projects/websites/testacademy.hu/index.html) és [data.js](file:///c:/Users/Daniel/Projects/websites/testacademy.hu/data.js) fájlokban.
+    2. A Hero szekció főcíme (*„Valódi funkcionális tudás”*) tesztelői zsargon volt, ami elbizonytalaníthatta a KKV / nem-programozó érdeklődőket.
+    3. Kétnyelvű (`EN`) hibák: a `calcSelectCourse()` és `constructor()` nem másolta át a `curriculumEn` mezőt (így az angol mód is magyar tematikát mutatott a kalkulátorban); a GYIK (`#faq`), a lábléc (`<footer>`) és a mobil menü hívógombja kizárólag magyarul szerepelt; a [thanks.html](file:///c:/Users/Daniel/Projects/websites/testacademy.hu/thanks.html) pedig `preferredLang`-ot olvasott a `selectedLang` helyett.
+    4. Konverziós & jogi hiányosságok: az űrlap *„Adatkezelési Tájékoztató”* szövege nem volt kattintható; a kalkulátor az 59k/15k csomagok alatt is részletfizetést említett; a `thanks.html`-ről hiányzott a közvetlen Google Meet naptárfoglaló gomb; az `Impresszum (EV adatok)` és `Adatkezelési tájékoztató` gombok nem voltak egységesítve a Borbás Webdesign (`website_készítés`) sablonjával.
+    5. Az `og-image.png` **6,5 MB** méretű volt (2848×1504), ami Facebook/Messenger megosztáskor hibát okozhatott.
+- **Alkalmazott megoldás:**
+  1. **Tartalom & Pozicionálás (`index.html`, `data.js`):**
+     - Eltávolítottuk az összes *„karmester / orchestrator”* kifejezést és az `EPAM` hivatkozást (`AGENTS.md` 3.3 szabállyal összhangban).
+     - Érthetőbb, kézzel foghatóbb Hero főcím (*„Működő szoftverek AI-val. Gyakorlati tudás kódolás nélkül.”*).
+     - A kalkulátor `#calc-installments-text` felirata dinamikusan csak az 500.000 Ft-os Mentorshipnél jeleníti meg a részletfizetést; `Corporate` esetén `(Egyedi ajánlat)` kerül a rejtett mezőbe `(0 Ft)` helyett.
+     - Hozzáadva a védett `#contact-form` és `#submit-btn` ID az űrlaphoz (`data-testid="submit-btn"` megtartásával).
+  2. **Kétnyelvű (`EN`) & `thanks.html` Javítások:**
+     - `constructor()` és `calcSelectCourse()` már `window.SITE_DATA.calculatorCourses`-ból veszi és megőrzi a `curriculumEn` tömböt.
+     - `#faq-mount` dinamikusan renderelődik a `SITE_DATA.faq`-ból HU/EN párokkal; a lábléc és a mobil menü teljes `.lang-hu`/`.lang-en` támogatást kapott.
+     - `thanks.html`: `selectedLang` olvasás, `favicon.svg` + `testacademy_logo.png`, Google Calendar azonnali időpontfoglaló gomb.
+  3. **Borbás Webdesign EV Impresszum & Adatkezelési Modál:**
+     - `data.js`: kiegészített EV adatok (`Borbás Dániel egyéni vállalkozó`, `6787 Zákányszék, Tanya 424.`, Adószám: `52458655-1-26`, EV nyilv. szám: `57851211`, Főtevékenység: `621004 - Weblap tervezése`, Tárhely: `Cloudflare, Inc.`).
+     - Láblécben és az űrlapnál kattintható `Impresszum (EV adatok)` és `Adatkezelési tájékoztató` gombok/linkek `openLegalModal()` támogatással és `Escape` billentyűs bezárással.
+  4. **Képoptimalizálás (`dist/` szinkronnal):**
+     - `og-image.png`: 6,5 MB (2848×1504) $\rightarrow$ **101 KB** (1200×634).
+     - `daniel-portrait.jpg`: 655 KB (1024×1024) $\rightarrow$ **54 KB** (600×600).
+     - `testacademy_logo.png`: 584 KB (1024×1024) $\rightarrow$ **74 KB** (256×256).
+  5. **QA Teszt Szinkronizáció:**
+     - `MainWebUiTest.java` és `CandidateEnrollmentFlowUiTest.java` Hero szöveg-ellenőrzések frissítve az új, zsargonmentes főcímre.
+- **Minőségbiztosítási eredmények:**
+  - `npm run build`: Sikeres (`dist/` szinkronizálva).
+  - `npx htmlhint`: 0 hiba (4 fájl ellenőrizve).
+  - Selenide UI tesztek (`*UiTest`): **18/18 sikeres teszt**.
+
+---
+
 ## 📅 2026-11-08 — Cache-Busting & Visszafelé Kompatibilitás a Táblázat Renderelésnél
 
 ### 1. Üres Táblázat Törzs (Empty TBODY) Hibaelhárítása Cloudflare / Böngésző Cache Mismatch Esetén

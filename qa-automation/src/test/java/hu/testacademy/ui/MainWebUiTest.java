@@ -27,10 +27,10 @@ public class MainWebUiTest {
         open(LOCAL_HTML_URL);
         
         HomePage homePage = new HomePage();
-        homePage.heroTitle.shouldHave(text("Valódi funkcionális tudás"));
+        homePage.heroTitle.shouldHave(text("Működő szoftverek AI-val."));
         
         homePage.openLanguage("en");
-        homePage.heroTitle.shouldHave(text("Real functional skills"));
+        homePage.heroTitle.shouldHave(text("Build real software with AI."));
         
         homePage.clickEnrollManual();
         homePage.formNameInput.shouldBe(visible);

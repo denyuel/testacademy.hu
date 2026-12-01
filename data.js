@@ -18,11 +18,12 @@ window.SITE_DATA = {
     hourlyRate: 15000,
     hourlyRateLabel: "15.000 Ft / óra",
     impressum: {
-      provider: "Borbás Dániel e.v.",
+      provider: "Borbás Dániel egyéni vállalkozó",
       headquarters: "6787 Zákányszék, Tanya 424.",
       taxNumber: "52458655-1-26",
       regNumber: "57851211",
-      hosting: "Cloudflare, Inc."
+      activity: "621004 - Weblap tervezése (webdizájn)",
+      hosting: "Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA, support@cloudflare.com)"
     }
   },
 
@@ -32,8 +33,8 @@ window.SITE_DATA = {
     titleEn: "Senior QA Engineer & AI Mentor",
     experienceYears: 12,
     badgeText: "12+ év QA • Senior Lead",
-    leadHu: "Borbás Dániel vagyok. Több mint 12 év szoftvertesztelői és automatizálási tapasztalattal rendelkezem vezető nemzetközi nagyvállalatoknál (EPAM, globális MedTech & Pharma projektek). A TestAcademy-nél nem unalmas diasorokat mutogatok: a célom, hogy azonnal használható, életszerű gyakorlatot adjak a kezedbe közvetlen, emberi 1v1 figyelemmel.",
-    leadEn: "I'm Dániel Borbás with over 12 years of software testing and automation engineering experience at leading global tech and MedTech/Pharma enterprises (EPAM and global projects). At TestAcademy, I skip outdated theoretical slides to give you hands-on, enterprise-grade skills through direct, personal 1-on-1 mentoring.",
+    leadHu: "Borbás Dániel vagyok. Több mint 12 év szoftvertesztelői és automatizálási tapasztalattal rendelkezem vezető nemzetközi tech és globális orvostechnológiai nagyvállalatoknál. A TestAcademy-nél nem unalmas diasorokat mutogatok: a célom, hogy azonnal használható, életszerű gyakorlatot adjak a kezedbe közvetlen, emberi 1v1 figyelemmel.",
+    leadEn: "I'm Dániel Borbás with over 12 years of software testing and automation engineering experience at leading global tech and MedTech/Pharma enterprises. At TestAcademy, I skip outdated theoretical slides to give you hands-on, enterprise-grade skills through direct, personal 1-on-1 mentoring.",
     supportBoxTitleHu: "Gyakorlati fókusz & 1-on-1 segítség:",
     supportBoxTitleEn: "Practical focus & 1-on-1 support:",
     supportBoxTextHu: "Nem hagylak magadra a kérdésekkel. A konzultációkon a saját, élesben használt AI ágens és Vibe Coding munkafolyamatomat (Antigravity & autonóm ágensek) adom át a kezedbe, hogy te is azonnal működő szoftvereket és belső eszközöket tudj építeni.",
@@ -56,8 +57,8 @@ window.SITE_DATA = {
       titleEn: "1-on-1 Vibe Coding & AI Agent Building",
       subtitleHu: "Építs működő webes eszközöket, .md specifikációkat és autonóm ágenseket manuális kódolás nélkül",
       subtitleEn: "Build functional web apps, .md specifications, and autonomous agents without manual coding",
-      descHu: "Nem kell programozónak lenned, sem éveket töltened szintaxis-magolással. A Vibe Coding lényege, hogy te vagy az építész és a 'karmester': megtanulsz precíz strukturált promptokat és .md specifikációkat írni, felépíted a saját autonóm AI ágenseidet, és működő webes alkalmazást hozol létre a saját gépeden.",
-      descEn: "No prior programming skills required! Vibe coding turns you into the architect and orchestrator: write precise .md specs, prompt with engineering rigor, build autonomous AI agents, and launch functional software for your work or business.",
+      descHu: "Nem kell programozónak lenned, sem éveket töltened szintaxis-magolással. A Vibe Coding lényege, hogy pontos, strukturált leírásokkal (.md specifikációkkal) irányítod a mesterséges intelligenciát, felépíted a saját autonóm AI ágenseidet, és működő webes alkalmazást hozol létre a saját gépeden.",
+      descEn: "No prior programming skills required! With Vibe Coding, you write clear .md specs, guide AI agents with engineering rigor, and build functional software for your work or business without manual coding.",
       options: [
         {
           id: "ai-1day",
@@ -65,8 +66,8 @@ window.SITE_DATA = {
           nameEn: "1-Day Vibe Coding Fundamentals (4 hours 1v1)",
           price: 59000,
           formVal: "AI-1Day",
-          highlightHu: "Karmesteri szemlélet, strukturált promptolás, .md specifikáció és az 1. működő alkalmazás a gépeden",
-          highlightEn: "Orchestration mindset, structured prompting, .md specifications, and your 1st functional app on your PC"
+          highlightHu: "Specifikáció-alapú AI irányítás, strukturált promptolás, .md leírás és az 1. működő alkalmazás a gépeden",
+          highlightEn: "Spec-driven AI workflow, structured prompting, .md specs, and your 1st functional app on your PC"
         },
         {
           id: "ai-2day",
@@ -80,10 +81,10 @@ window.SITE_DATA = {
       ],
       modules: [
         {
-          titleHu: "1. Modul: A Vibe Coding etosz & A karmester szerep",
-          titleEn: "Module 1: The Vibe Coding ethos & Orchestrator role",
-          detailHu: "Hogyan gondolkodj tervezőként ahelyett, hogy soronként kódolnál",
-          detailEn: "Thinking like an architect and orchestrator instead of typing code"
+          titleHu: "1. Modul: A Vibe Coding alapjai & AI-vezérelt tervezés",
+          titleEn: "Module 1: Vibe Coding foundations & AI-driven planning",
+          detailHu: "Hogyan gondolkodj rendszerszinten ahelyett, hogy soronként kódolnál",
+          detailEn: "Thinking in clear system requirements instead of typing code line by line"
         },
         {
           titleHu: "2. Modul: Strukturált Prompt Engineering & Szabályok",
@@ -178,19 +179,19 @@ window.SITE_DATA = {
       price: 59000,
       nameHu: "1v1 Vibe Coding & Prompt Alapok (1 Nap / 4 óra)",
       nameEn: "1-on-1 Vibe Coding & Prompt Fundamentals (1 Day / 4h)",
-      descHu: "Karmesteri szemlélet, strukturált prompt engineering, .md specifikációk és az 1. működő alkalmazás a saját gépeden",
-      descEn: "Orchestration mindset, structured prompting, .md specs, and your 1st functional app on your PC",
+      descHu: "Specifikáció-alapú AI fejlesztés, strukturált promptolás, .md leírások és az 1. működő alkalmazás a saját gépeden",
+      descEn: "Spec-driven AI building, structured prompting, .md specs, and your 1st functional app on your PC",
       badgeHu: "1v1 Flagship!",
       formVal: "AI-1Day",
       curriculum: [
-        "1. A Vibe Coding etosza: a 'karmester' szemlélet és prompt-vezérelt építés kézi kódolás helyett",
+        "1. Specifikáció-alapú Vibe Coding: hogyan irányítsd az AI-t pontos leírásokkal kézi kódolás helyett",
         "2. Strukturált Prompt Engineering: szerepkörök, korlátok és a hallucinációk kizárása",
         "3. .md Architektúra: üzleti specifikációk és adatlogika rögzítése tiszta Markdownban",
         "4. Antigravity AI fejlesztői környezet konfigurációja és mindennapi használata",
         "5. Az 1. működő webalkalmazásod (kalkulátor, belső eszköz vagy automatizálás) megépítése a gépeden"
       ],
       curriculumEn: [
-        "1. The Vibe Coding ethos: orchestrator mindset & prompt-driven development without manual coding",
+        "1. Spec-driven Vibe Coding: guiding AI agents with clear specs instead of manual coding",
         "2. Structured Prompt Engineering: roles, constraints, eliminating hallucinations",
         "3. .md Architecture: business specs and data logic in clean Markdown",
         "4. Google Antigravity setup and real-world daily workflows",
@@ -458,8 +459,8 @@ window.SITE_DATA = {
             valuesEn: [true, true, true]
           },
           {
-            labelHu: "Vibe Coding 'karmesteri' szemlélet (kézi szintaxis-gépelés helyett)",
-            labelEn: "Orchestrator mindset (prompt-driven vs typing code)",
+            labelHu: "Specifikáció-alapú AI irányítás (kézi szintaxis-gépelés helyett)",
+            labelEn: "Spec-driven AI building (prompt-driven vs typing code)",
             valuesHu: [true, true, true],
             valuesEn: [true, true, true]
           },
